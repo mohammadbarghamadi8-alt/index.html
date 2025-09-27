@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8">
+  <title>Call Reasons Templates</title>
+  <style>
+    body { font-family: tahoma, sans-serif; margin: 20px; background: #f9f9f9; }
+    h1 { text-align: center; }
+    #search { width: 100%; padding: 10px; font-size: 16px; margin-bottom: 20px; }
+    .template { background: #fff; border: 1px solid #ddd; border-radius: 10px; padding: 15px; margin: 10px 0; }
+    .title { font-weight: bold; color: #333; margin-bottom: 8px; }
+    .content { color: #555; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>📋 Call Reason Templates</h1>
+  <input type="text" id="search" placeholder="جستجو...">
+
+  <div class="template">
+    <div class="title">عدم دریافت ایمیل</div>
+    <div class="content">کاربر اعلام کرد ایمیل تایید دریافت نکرده است...</div>
+  </div>
+
+  <div class="template">
+    <div class="title">مشکل در ورود</div>
+    <div class="content">کاربر قادر به ورود به حساب کاربری نیست...</div>
+  </div>
+
+  <div class="template">
+    <div class="title">پیگیری خسارت</div>
+    <div class="content">کاربر درخواست پیگیری وضعیت خسارت ارسال‌شده دارد...</div>
+  </div>
+
+  <script>
+    const searchInput = document.getElementById("search");
+    searchInput.addEventListener("input", function() {
+      let filter = searchInput.value.toLowerCase();
+      let templates = document.getElementsByClassName("template");
+      for (let t of templates) {
+        let text = t.innerText.toLowerCase();
+        t.style.display = text.includes(filter) ? "" : "none";
+      }
+    });
+  </script>
+</body>
+</html>
